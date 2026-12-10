@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fleet Portal - Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .auth-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 400px;
+      padding: 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .brand-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .brand-header h1 {
+      font-size: 1.5rem;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+    .brand-header p {
+      font-size: 0.875rem;
+      color: #94a3b8;
+    }
+    .tabs {
+      display: flex;
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .form-group input:focus {
+      border-color: #38bdf8;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: #1d4ed8; }
+    .submit-btn:disabled { background: #475569; cursor: not-allowed; }
+    .status-msg {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      text-align: center;
+      min-height: 20px;
+    }
+    .error { color: #f87171; }
+    .success { color: #4ade80; }
+  </style>
+</head>
+<body>
+
+  <div class="auth-card">
+    <div class="brand-header">
+      <h1>KAPOOR TRANSPORT</h1>
+      <p>Authorized Personnel Access Only</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-login" type="button">Login</button>
+      <button class="tab-btn" id="tab-signup" type="button">Sign Up</button>
+    </div>
+
+    <form id="auth-form">
+      <div class="form-group">
+        <label for="email">Approved Email Address</label>
+        <input type="email" id="email" placeholder="name@company.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Min. 6 characters" minlength="6" required />
+      </div>
+
+      <div class="form-group" id="confirm-group" style="display: none;">
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" placeholder="Re-enter password" />
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">Login to Dashboard</button>
+      <div class="status-msg" id="status-msg"></div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBnOTVGq0g_GFIBLpJxK6KAeB7JJB7BCl4",
+      authDomain: "kapoor-database.firebaseapp.com",
+      projectId: "kapoor-database",
+      storageBucket: "kapoor-database.firebasestorage.app",
+      messagingSenderId: "370603700146",
+      appId: "1:370603700146:web:d093c0140805affdabfeab",
+      measurementId: "G-4KXG4GY4YD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let isSignupMode = false;
+
+    const tabLogin = document.getElementById("tab-login");
+    const tabSignup = document.getElementById("tab-signup");
+    const confirmGroup = document.getElementById("confirm-group");
+    const confirmInput = document.getElementById("confirm-password");
+    const submitBtn = document.getElementById("submit-btn");
+    const statusMsg = document.getElementById("status-msg");
+    const authForm = document.getElementById("auth-form");
+
+    // Toggle between Login and Sign Up
+    tabLogin.addEventListener("click", () => {
+      isSignupMode = false;
+      tabLogin.classList.add("active");
+      tabSignup.classList.remove("active");
+      confirmGroup.style.display = "none";
+      confirmInput.required = false;
+      submitBtn.textContent = "Login to Dashboard";
+      statusMsg.textContent = "";
+    });
+
+    tabSignup.addEventListener("click", () => {
+      isSignupMode = true;
+      tabSignup.classList.add("active");
+      tabLogin.classList.remove("active");
+      confirmGroup.style.display = "block";
+      confirmInput.required = true;
+      submitBtn.textContent = "Create Account";
+      statusMsg.textContent = "";
+    });
+
+    function showMessage(text, isError = true) {
+      statusMsg.textContent = text;
+      statusMsg.className = isError ? "status-msg error" : "status-msg success";
+    }
+
+    // Check if email exists in Firestore 'allowed_users' collection
+    async function isEmailAllowed(email) {
+      const cleanEmail = email.trim().toLowerCase();
+      const docRef = doc(db, "allowed_users", cleanEmail);
+      const docSnap = await getDoc(docRef);
+      return docSnap.exists();
+    }
+
+    // Redirect if already logged in and verified
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        try {
+          const allowed = await isEmailAllowed(user.email);
+          if (allowed) {
+            window.location.href = "index.html";
+          } else {
+            await signOut(auth);
+            showMessage("Access denied. Your email is not on the approved list.");
+          }
+        } catch (err) {
+          await signOut(auth);
+          showMessage("Permission error verifying account.");
+        }
+      }
+    });
+
+    // Handle Form Submit
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.textContent = "";
+      submitBtn.disabled = true;
+
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+
+      try {
+        // 1. Check allowlist BEFORE attempting login or account creation
+        const allowed = await isEmailAllowed(email);
+        if (!allowed) {
+          showMessage("Access denied: This email is not authorized by the admin.");
+          submitBtn.disabled = false;
+          return;
+        }
+
+        if (isSignupMode) {
+          const confirmPass = confirmInput.value;
+          if (password !== confirmPass) {
+            showMessage("Passwords do not match.");
+            submitBtn.disabled = false;
+            return;
+          }
+          await createUserWithEmailAndPassword(auth, email, password);
+          showMessage("Account created! Redirecting...", false);
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+          showMessage("Login successful! Redirecting...", false);
+        }
+      } catch (err) {
+        if (err.code === "auth/email-already-in-use") {
+          showMessage("Account already exists. Please switch to Login.");
+        } else if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
+          showMessage("Invalid email or password.");
+        } else {
+          showMessage(err.message);
+        }
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
+```[cite: 2]

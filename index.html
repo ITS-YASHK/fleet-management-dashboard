@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Kapoor Transport — Fleet & e-Challan Dashboard</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#172033;--muted:#69758a;--line:#e6ebf2;--nav:#101827;--blue:#356df3;--blue2:#eaf0ff;--red:#d94343;--redbg:#fff0f0;--green:#16845b;--greenbg:#e9f8f1;--amber:#a96a08;--amberbg:#fff6e5;--shadow:0 8px 28px rgba(22,34,58,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button,input,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+aside{background:var(--nav);color:#eaf0fa;padding:24px 16px;display:flex;flex-direction:column;gap:28px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px}
+.logo{width:38px;height:38px;border-radius:12px;background:#356df3;display:grid;place-items:center;font-weight:900;font-size:19px;color:white;overflow:hidden;flex-shrink:0}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand b{font-size:18px;letter-spacing:.2px}.brand small{display:block;color:#93a1b8;font-size:11px;margin-top:1px}
+.navlabel{font-size:10px;letter-spacing:1.3px;color:#7e8ba2;padding:0 12px;margin-bottom:7px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aeb9ca;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#202e45;color:white}.nav .ico{width:18px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border-top:1px solid #29364b;padding:16px 10px;color:#8f9cb0;font-size:11px}
+.logout-btn{width:100%;margin-bottom:12px;border:1px solid #334155;background:#1a2538;color:#f87171;padding:10px 12px;border-radius:9px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:8px;transition:0.2s}
+.logout-btn:hover{background:#2b1d26;border-color:#7f1d1d}
+main{min-width:0}.topbar{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4}.crumb{font-weight:700;font-size:17px}.crumb small{display:block;color:var(--muted);font-weight:400;font-size:11px;margin-top:2px}.topactions{display:flex;gap:10px;align-items:center}.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:9px 13px;font-weight:650}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.soft{background:var(--blue2);color:var(--blue);border-color:transparent}.btn.danger{background:var(--redbg);color:var(--red);border-color:#f6c7c7}.btn:disabled{opacity:.45;cursor:not-allowed}.avatar{width:34px;height:34px;border-radius:50%;background:#e8edfa;color:#3159bb;display:grid;place-items:center;font-weight:800}
+.content{padding:27px 34px 48px;max-width:1600px;margin:auto}.notice{display:flex;gap:12px;align-items:flex-start;background:#fff8e9;border:1px solid #f4dfb5;color:#79500c;padding:12px 15px;border-radius:11px;margin-bottom:20px;font-size:12px}.notice b{display:block;font-size:13px;margin-bottom:2px}.sectionhead{display:flex;justify-content:space-between;align-items:end;margin:24px 0 14px;gap:12px}.sectionhead h2{margin:0;font-size:16px}.sectionhead p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow)}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.statnum{font-size:28px;font-weight:800;letter-spacing:-1px;margin:9px 0 2px}.statfoot{font-size:11px;color:var(--muted)}.staticon{width:32px;height:32px;border-radius:9px;background:#f0f3f8;display:grid;place-items:center;font-size:16px}.red{color:var(--red)}.green{color:var(--green)}.amber{color:var(--amber)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:visible}.toolbar{padding:15px 17px;display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);flex-wrap:wrap;border-radius:13px 13px 0 0}.filters{display:flex;gap:8px;flex-wrap:wrap}.toolbaractions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px 10px;color:var(--ink);min-width:130px}.search{min-width:220px}.tablewrap{overflow-x:auto;overflow-y:visible}table{border-collapse:collapse;width:100%;min-width:800px}th{text-align:left;color:#7b8799;font-size:10px;letter-spacing:.7px;text-transform:uppercase;background:#fbfcfe;padding:12px 16px}td{padding:14px 16px;border-top:1px solid #edf0f5;font-size:12px;position:relative}td strong{font-size:12px}.sub{display:block;color:var(--muted);font-size:11px;margin-top:2px}.pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;font-size:10px;font-weight:750}.pill.pending,.pill.expired{background:var(--redbg);color:var(--red)}.pill.clear,.pill.paid,.pill.active{background:var(--greenbg);color:var(--green)}.pill.review,.pill.expiring{background:var(--amberbg);color:var(--amber)}.empty{padding:30px;text-align:center;color:var(--muted)}
+.expflag{display:inline-block;padding:2px 7px;border-radius:99px;font-size:10px;font-weight:700;margin-left:5px;vertical-align:middle}.expflag.soon{background:var(--amberbg);color:var(--amber)}.expflag.over{background:var(--redbg);color:var(--red)}
+.menuwrap{position:relative;display:inline-block}.dotsbtn{border:1px solid var(--line);background:#fff;color:var(--ink);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:16px;font-weight:700;line-height:1}.dotsbtn:hover{background:#f5f8fc;border-color:#cbd5e1}.menuop{position:absolute;right:0;top:36px;min-width:128px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(16,24,39,.14);padding:5px;display:none;z-index:15}.menuop.open{display:grid;gap:2px}.menuop button{border:0;background:transparent;text-align:left;padding:8px 10px;border-radius:7px;font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}.menuop button:hover{background:#f3f6fb}.menuop button.del{color:var(--red)}.menuop button.del:hover{background:var(--redbg)}
+.lower{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:16px}.paneltitle{padding:16px 18px;border-bottom:1px solid var(--line);font-weight:750}.activity{padding:4px 18px}.event{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid #f0f2f6}.event:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:var(--blue);margin-top:5px;flex:none}.event b{font-size:12px}.event small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.quick{padding:16px 18px;display:grid;gap:9px}.quick button{text-align:left;display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-weight:650}.quick button:hover{border-color:#b9c9f7;background:#f8faff}
+.view{display:none}.view.active{display:block}.viewtitle{font-size:22px;margin:0 0 5px}.viewdesc{color:var(--muted);margin:0 0 20px;font-size:12px}
+.modalback{position:fixed;inset:0;background:#10182788;display:none;align-items:center;justify-content:center;padding:16px;z-index:30}.modalback.show{display:flex}.modal{width:min(540px,100%);background:white;border-radius:15px;padding:22px;box-shadow:0 25px 70px #0003;max-height:92vh;overflow-y:auto}.modal h3{margin:0 0 4px}.modal p{color:var(--muted);font-size:12px;margin:0 0 17px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid label{display:grid;gap:5px;font-size:11px;color:#5e6a7e;font-weight:650}.formgrid input,.formgrid select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:white}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;right:20px;bottom:20px;background:#172033;color:white;padding:13px 16px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:40;max-width:360px}.toast.show{display:block;animation:pop .2s ease}.toast small{display:block;color:#c4cede;margin-top:3px}@keyframes pop{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.mobilemenu{display:none;align-items:center;justify-content:center;width:38px;height:38px;padding:0;font-size:18px}
+.navbackdrop{position:fixed;inset:0;background:rgba(16,24,39,.55);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease;z-index:45}
+.navbackdrop.show{opacity:1;visibility:visible}
+.drawerclose{display:none;margin-left:auto;border:1px solid #29364b;background:#1a2538;color:#eaf0fa;width:32px;height:32px;border-radius:8px;place-items:center;font-size:16px}
+.drawerclose:hover{background:#25344d}
+.muted{color:var(--muted)}.tag{font-size:10px;color:#52627a;background:#eff3f8;padding:4px 7px;border-radius:5px}
+.exportcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.exportcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.exportcard .schema{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;background:#f4f7fc;border:1px solid var(--line);padding:8px 10px;border-radius:8px;color:#334155;word-break:break-word}
+.exportcard .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+@media(max-width:1050px){.app{grid-template-columns:205px 1fr}.cards{grid-template-columns:repeat(2,1fr)}.exportcards{grid-template-columns:1fr}.content{padding:22px}.topbar{padding:0 22px}}
+@media(max-width:720px){
+  .app{display:block}
+  aside{
+    display:flex;
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:min(275px,82vw);
+    height:100dvh;
+    z-index:50;
+    transform:translateX(-100%);
+    transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;
+    box-shadow:none;
+    will-change:transform;
+  }
+  aside.open{
+    transform:translateX(0);
+    box-shadow:16px 0 40px rgba(10,16,28,.35);
+  }
+  .drawerclose{display:grid}
+  .topbar{height:65px;padding:0 15px}
+  .content{padding:17px 13px 34px}
+  .topactions .hide-mobile{display:none}
+  .cards{gap:9px}
+  .card{padding:13px}
+  .statnum{font-size:24px}
+  .lower{grid-template-columns:1fr}
+  .toolbar{align-items:stretch}
+  .filters{width:100%}
+  .search{flex:1;min-width:100%}
+  .filters select{flex:1;min-width:0}
+  .sectionhead{align-items:start}
+  .sectionhead .btn{white-space:nowrap}
+  .crumb{font-size:15px}
+  .formgrid{grid-template-columns:1fr}
+  .mobilemenu{display:inline-flex}
+  .notice{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="navbackdrop" id="navBackdrop" onclick="closeMobileNav()"></div>
+<div class="app">
+<aside id="sidebar">
+  <div class="brand">
+    <div class="logo">
+      <img src="logo.png" alt="Kapoor Transport Logo" onerror="this.remove(); this.parentElement.textContent='K';">
+    </div>
+    <div><b>Kapoor Transport</b></div>
+    <button type="button" class="drawerclose" onclick="closeMobileNav()" aria-label="Close menu">✕</button>
+  </div>
+  <div><div class="navlabel">WORKSPACE</div><nav class="nav">
+    <button class="active" data-view="overview"><span class="ico">▦</span> Overview</button>
+    <button data-view="vehicles"><span class="ico">▣</span> Vehicles</button>
+    <button data-view="challans"><span class="ico">⚑</span> e-Challans</button>
+    <button data-view="insurance"><span class="ico">🛡</span> Insurance</button>
+    <button data-view="drivers"><span class="ico">♙</span> Drivers</button>
+    <button data-view="notifications"><span class="ico">♧</span> Notifications</button>
+  </nav></div>
+  <div><div class="navlabel">MANAGEMENT</div><nav class="nav">
+    <button data-view="reports"><span class="ico">▤</span> Reports & Export</button>
+    <button data-view="settings"><span class="ico">⚙</span> Settings</button>
+  </nav></div>
+  <div class="sidefoot">
+    <button type="button" class="logout-btn" id="logout-btn">⎋ Logout</button>
+    © 2026 Kapoor Transport.<br>All Rights Reserved.
+  </div>
+</aside>
+<main>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px"><button type="button" class="btn mobilemenu" onclick="toggleMobileNav()" aria-label="Open menu">☰</button><div class="crumb" id="pageTitle">Fleet overview</div></div>
+    <div class="topactions"><div id="overviewTopActions" style="display:none;gap:10px;align-items:center"><button class="btn hide-mobile" onclick="exportCurrentCSV()">↓ Export CSV</button></div><div class="avatar" id="userAvatar">FW</div></div>
+  </header>
+  <div class="content">
+    <section class="view active" id="view-overview">
+        <div>
+          <h1 class="viewtitle">Fleet at a glance</h1>
+          <p class="viewdesc" style="margin-bottom:0">Quick summary of your registered fleet</p>
+        </div>      <div class="cards">
+        <div class="card"><div class="stathead">Total vehicles <span class="staticon">▣</span></div><div class="statnum" id="totalVehicles">0</div><div class="statfoot">Registered in D1 database</div></div>
+        <div class="card"><div class="stathead">Pending challans <span class="staticon">⚑</span></div><div class="statnum red" id="pendingCount">0</div><div class="statfoot">Require verification / action</div></div>
+        <div class="card"><div class="stathead">Clear vehicles <span class="staticon">✓</span></div><div class="statnum green" id="clearCount">0</div><div class="statfoot">No pending challan</div></div>
+        <div class="card"><div class="stathead">Pending amount <span class="staticon">₹</span></div><div class="statnum" id="pendingAmount">₹0</div><div class="statfoot">Pending challan value</div></div>
+      </div>
+      <div class="sectionhead"><div><h2>Vehicle challan register</h2><p>Search by registration number, driver or challan ID</p></div><button class="btn" onclick="showView('challans')">View all challans →</button></div>
+      <div class="panel">
+        <div class="toolbar"><div class="filters"><input class="field search" id="globalSearch" placeholder="Search vehicle / driver / challan…" oninput="renderTables()"><select class="field" id="statusFilter" onchange="renderTables()"><option value="all">All statuses</option><option value="pending">Pending</option><option value="clear">Clear</option></select></div></div>
+        <div class="tablewrap"><table><thead><tr><th>Vehicle number</th><th>Assigned driver</th><th>Challan details</th><th>Amount</th><th>Status</th></tr></thead><tbody id="mainRows"></tbody></table></div>
+      </div>
+      <div class="lower">
+        <div class="panel"><div class="paneltitle">Recent activity</div><div class="activity" id="activityList"></div></div>
+        <div class="panel"><div class="paneltitle">Quick actions</div><div class="quick">
+          <button onclick="openModal('vehicleModal')">＋ <span>Add a vehicle</span></button>
+          <button onclick="openModal('challanModal')">⚑ <span>Record a challan</span></button>
+          <button onclick="openModal('insuranceModal')">🛡 <span>Add insurance & compliance</span></button>
+          <button onclick="exportVehiclesCSV()">↓ <span>Download vehicle register (CSV)</span></button>
+          <button onclick="testNotification()">♧ <span>Test a notification on this device</span></button>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-vehicles">
+      <h1 class="viewtitle">Vehicles</h1><p class="viewdesc">Manage registration numbers and assigned drivers.</p>
+      <div class="panel">
+        <div class="toolbar">
+          <input class="field search" id="vehicleSearch" placeholder="Search vehicles…" oninput="renderTables()">
+          <div class="toolbaractions">
+            <input type="file" id="vehicleCsvInput" accept=".csv,text/csv" style="display:none" onchange="importVehiclesCSV(event)">
+            <button class="btn soft" onclick="document.getElementById('vehicleCsvInput').click()">↑ Upload CSV</button>
+            <button class="btn primary" onclick="openModal('vehicleModal')">＋ Add vehicle</button>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Registration number</th>
+                <th>Vehicle type</th>
+                <th>Assigned driver</th>
+                <th>Added</th>
+                <th>Manage vehicle</th>
+              </tr>
+            </thead>
+            <tbody id="vehicleRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-challans">
+      <h1 class="viewtitle">e-Challan records</h1><p class="viewdesc">Track challan records and payment status.</p>
+      <div class="panel">
+        <div class="toolbar">
+          <div class="filters">
+            <input class="field search" id="challanSearch" placeholder="Search challans…" oninput="renderTables()">
+            <select class="field" id="challanStatus" onchange="renderTables()">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="paid">Paid</option>
+            </select>
+          </div>
+          <div class="toolbaractions">
+            <input type="file" id="challanCsvInput" accept=".csv,text/csv" style="display:none" onchange="importChallansCSV(event)">
+            <button class="btn soft" onclick="document.getElementById('challanCsvInput').click()">↑ Upload CSV</button>
+            <button class="btn primary" onclick="openModal('challanModal')">＋ Add challan</button>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Challan ID</th>
+                <th>Vehicle</th>
+                <th>Offence</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Manage challan</th>
+              </tr>
+            </thead>
+            <tbody id="challanRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-insurance">
+      <h1 class="viewtitle">Vehicle insurance</h1><p class="viewdesc">Track expiry dates.</p>
+      <div class="panel">
+        <div class="toolbar">
+          <input class="field search" id="insuranceSearch" placeholder="Search vehicle no or expiry date…" oninput="renderTables()">
+          <div class="toolbaractions">
+            <input type="file" id="insuranceCsvInput" accept=".csv,text/csv" style="display:none" onchange="importInsuranceCSV(event)">
+            <button class="btn soft" onclick="document.getElementById('insuranceCsvInput').click()">↑ Upload CSV</button>
+            <button class="btn primary" onclick="openModal('insuranceModal')">＋ Add policy</button>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vehicle No</th>
+                <th>Insurance</th>
+                <th>N/PERMIT</th>
+                <th>UP/PERMIT</th>
+                <th>PUC</th>
+                <th>FITNESS</th>
+                <th>MANAGE VEHICLE</th>
+              </tr>
+            </thead>
+            <tbody id="insuranceRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-drivers">
+      <h1 class="viewtitle">Drivers</h1><p class="viewdesc">Driver info.</p>
+      <div class="panel"><div class="tablewrap"><table><thead><tr><th>Driver</th><th>Assigned vehicle</th><th>Challan count</th><th>Pending amount</th><th>Manage driver</th></tr></thead><tbody id="driverRows"></tbody></table></div></div>
+    </section>
+
+    <section class="view" id="view-notifications">
+      <h1 class="viewtitle">Notification centre</h1><p class="viewdesc">In-app activity and local notification permission test.</p>
+      <div class="panel"><div class="toolbar"><b>Notification history</b><button class="btn" onclick="testNotification()">Test device notification</button></div><div class="activity" id="notificationRows"></div></div>
+      <div class="notice" style="margin-top:14px"><span>ⓘ</span><div><b>Background notifications are not enabled in this prototype.</b>Production push notifications need a service worker, push subscription, and server-side sender. iPhone web push requires the web app to be added to the Home Screen on supported iOS versions.</div></div>
+    </section>
+
+    <section class="view" id="view-reports">
+      <h1 class="viewtitle">Reports & export</h1><p class="viewdesc">Export your current vehicle, challan and insurance records for review.</p>
+      <div class="exportcards">
+        <div class="exportcard">
+          <div class="stathead"><strong>1. Vehicles CSV</strong> <span class="staticon">▣</span></div>
+          <p class="muted" style="margin:0;font-size:12px">Dedicated vehicle & driver assignment schema.</p>
+          <div class="schema">Registration Number, Vehicle Type, Assigned Driver, Driver Phone, Added Date</div>
+          <div class="btnrow">
+            <button class="btn primary" onclick="exportVehiclesCSV()">Download Vehicles CSV</button>
+          </div>
+        </div>
+        <div class="exportcard">
+          <div class="stathead"><strong>2. e-Challans CSV</strong> <span class="staticon">⚑</span></div>
+          <p class="muted" style="margin:0;font-size:12px">Dedicated challan offence, fine, and status schema.</p>
+          <div class="schema">Challan ID, Vehicle Number, Offence, Date, Amount, Status</div>
+          <div class="btnrow">
+            <button class="btn primary" onclick="exportChallansCSV()">Download e-Challans CSV</button>
+          </div>
+        </div>
+        <div class="exportcard">
+          <div class="stathead"><strong>3. Insurance & Compliance CSV</strong> <span class="staticon">🛡</span></div>
+          <p class="muted" style="margin:0;font-size:12px">Dedicated permit, PUC, fitness & insurance expiry schema.</p>
+          <div class="schema">Vehicle No, Insurance, N/PERMIT, UP/PERMIT, PUC, FITNESS</div>
+          <div class="btnrow">
+            <button class="btn primary" onclick="exportInsuranceCSV()">Download Insurance CSV</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <h1 class="viewtitle">Settings & integrations</h1><p class="viewdesc">Configure production services and external integrations.</p>
+      <div class="panel" style="padding:18px;display:grid;gap:13px">
+        <div><b>Data mode</b><p class="muted">Connected to Cloudflare D1 (<code>kapoor_database</code>) via Worker API endpoints.</p></div>
+        <div><b>Push notifications</b><p class="muted">Not configured. Firebase Cloud Messaging or another Web Push service can be connected over HTTPS.</p></div>
+        <div><b>WhatsApp alerts</b><p class="muted">Not configured. Requires a Meta WhatsApp Business Platform account, verified sender, approved utility template where applicable, and opted-in recipient numbers.</p></div>
+        <div><b>Data security</b><p class="muted">Records are stored in your Cloudflare D1 database. Avoid entering sensitive personal data or credentials in plain text.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+
+<div class="modalback" id="vehicleModal"><div class="modal"><h3>Add vehicle</h3><p>Save a vehicle to your D1 vehicle register.</p><div class="formgrid">
+<label>Registration number<input id="vReg" placeholder="e.g. UP78 AB 1234"></label>
+<label>Vehicle type<select id="vType"><option>Truck</option><option>Bus</option><option>Commercial car</option><option>Pickup / LCV</option><option>Other</option></select></label>
+<label>Assigned driver<input id="vDriver" placeholder="Driver name"></label>
+<label>Driver phone (optional)<input id="vPhone" placeholder="10-digit mobile"></label>
+</div><div class="modalactions"><button class="btn" onclick="closeModals()">Cancel</button><button class="btn primary" onclick="addVehicle()">Save vehicle</button></div></div></div>
+
+<div class="modalback" id="editVehicleModal"><div class="modal"><h3>Edit vehicle</h3><p>Update any detail for this vehicle record.</p><div class="formgrid">
+<label>Registration number<input id="evReg" placeholder="e.g. UP78 AB 1234"></label>
+<label>Vehicle type<select id="evType"><option>Truck</option><option>Bus</option><option>Commercial car</option><option>Pickup / LCV</option><option>Other</option></select></label>
+<label>Assigned driver<input id="evDriver" placeholder="Driver name"></label>
+<label>Driver phone (optional)<input id="evPhone" placeholder="10-digit mobile"></label>
+<label style="grid-column:1 / -1">Added date<input id="evAdded" placeholder="e.g. 2026-12-03"></label>
+</div><div class="modalactions"><button class="btn" onclick="closeModals()">Cancel</button><button class="btn primary" onclick="saveEditedVehicle()">Update vehicle</button></div></div></div>
+
+<div class="modalback" id="editDriverModal"><div class="modal"><h3>Edit driver</h3><p>Update driver name and assigned vehicle registration numbers.</p><div class="formgrid">
+<label>Driver name<input id="edName" placeholder="Driver name"></label>
+<label>Assigned vehicles (comma-separated)<input id="edVehicles" placeholder="e.g. UP78 XX 1234, UP32 AB 4567"></label>
+</div><div class="modalactions"><button class="btn" onclick="closeModals()">Cancel</button><button class="btn primary" onclick="saveEditedDriver()">Update driver</button></div></div></div>
+
+<div class="modalback" id="challanModal"><div class="modal"><h3>Add challan record</h3><p>Record a challan entry in your D1 database.</p><div class="formgrid">
+<label>Vehicle number<input id="cReg" placeholder="UP78 AB 1234"></label>
+<label>Challan ID<input id="cId" placeholder="e.g. CH-1001"></label>
+<label>Offence / description<input id="cOffence" placeholder="Over-speeding"></label>
+<label>Amount (₹)<input id="cAmount" type="number" min="0" placeholder="2000"></label>
+<label>Date<input id="cDate" type="date"></label>
+<label>Status<select id="cStatus"><option value="pending">Pending</option><option value="paid">Paid</option></select></label>
+</div><div class="modalactions"><button class="btn" onclick="closeModals()">Cancel</button><button class="btn primary" onclick="addChallan()">Save record</button></div></div></div>
+
+<div class="modalback" id="editChallanModal"><div class="modal"><h3>Edit challan record</h3><p>Modify challan details and update payment status.</p><div class="formgrid">
+<label>Challan ID<input id="ecId" placeholder="e.g. CH-1001"></label>
+<label>Vehicle number<input id="ecReg" placeholder="UP78 AB 1234"></label>
+<label>Offence / description<input id="ecOffence" placeholder="Over-speeding"></label>
+<label>Amount (₹)<input id="ecAmount" type="number" min="0" placeholder="2000"></label>
+<label>Date<input id="ecDate" type="date"></label>
+<label>Status<select id="ecStatus"><option value="pending">Pending</option><option value="paid">Paid</option></select></label>
+</div><div class="modalactions"><button class="btn" onclick="closeModals()">Cancel</button><button class="btn primary" onclick="saveEditedChallan()">Update challan</button></div></div></div>
+
+<div class="modalback" id="insuranceModal"><div class="modal"><h3>Add vehicle compliance & insurance</h3><p>Enter expiry dates for Insurance, N/Permit, UP/Permit, PUC, and Fitness.</p><div class="formgrid">
+<label style="grid-column:1 / -1">Vehicle No<input id="iReg" placeholder="e.g. UP78 XX 1234"></label>
+<label>Insurance expiry date<input id="iInsurance" type="date"></label>
+<label>N/PERMIT (National Permit) expiry<input id="iNationalPermit" type="date"></label>
+<label>UP/PERMIT expiry date<input id="iUpPermit" type="date"></label>
+<label>PUC expiry date<input id="iPuc" type="date"></label>
+<label style="grid-column:1 / -1">FITNESS expiry date<input id="iFitness" type="date"></label>
+</div><div class="modalactions"><button class="btn" onclick="closeModals()">Cancel</button><button class="btn primary" onclick="addInsurance()">Save record</button></div></div></div>
+
+<div class="modalback" id="editInsuranceModal"><div class="modal"><h3>Edit vehicle compliance & insurance</h3><p>Modify expiry dates for this vehicle.</p><div class="formgrid">
+<label style="grid-column:1 / -1">Vehicle No<input id="eiReg" placeholder="e.g. UP78 XX 1234"></label>
+<label>Insurance expiry date<input id="eiInsurance" type="date"></label>
+<label>N/PERMIT (National Permit) expiry<input id="eiNationalPermit" type="date"></label>
+<label>UP/PERMIT expiry date<input id="eiUpPermit" type="date"></label>
+<label>PUC expiry date<input id="eiPuc" type="date"></label>
+<label style="grid-column:1 / -1">FITNESS expiry date<input id="eiFitness" type="date"></label>
+</div><div class="modalactions"><button class="btn" onclick="closeModals()">Cancel</button><button class="btn primary" onclick="saveEditedInsurance()">Update record</button></div></div></div>
+
+<div class="toast" id="toast"></div>
+<script>
+const API_BASE = "https://kapoor-transport-api.yashkumarchaurasia31.workers.dev";
+
+let vehicles = [];
+let challans = [];
+let insurances = [];
+let activity = [];
+
+let currentView = "overview";
+let editingVehicleReg = null;
+let editingDriverName = null;
+let editingChallanId = null;
+let editingInsuranceReg = null;
+
+function mapVehicle(row){
+  return {
+    reg: String(row.reg || "").trim().toUpperCase(),
+    type: String(row.vehicle_type ?? row.type ?? "Truck").trim(),
+    driver: String(row.driver_name ?? row.driver ?? "").trim(),
+    phone: String(row.driver_phone ?? row.phone ?? "").trim(),
+    added: String(row.added_date ?? row.added ?? "").trim()
+  };
+}
+
+function mapChallan(row){
+  return {
+    id: String(row.id || "").trim(),
+    reg: String(row.reg || "").trim().toUpperCase(),
+    offence: String(row.offence || "Not specified").trim(),
+    date: String(row.challan_date ?? row.date ?? "").trim(),
+    amount: Number(row.amount ?? 0),
+    status: row.status === "paid" ? "paid" : "pending"
+  };
+}
+
+function mapInsurance(row){
+  return {
+    reg: String(row.reg || "").trim().toUpperCase(),
+    insurance: String(row.insurance_expiry ?? row.insurance ?? "").trim(),
+    nationalPermit: String(row.national_permit_expiry ?? row.nationalPermit ?? "").trim(),
+    upPermit: String(row.up_permit_expiry ?? row.upPermit ?? "").trim(),
+    puc: String(row.puc_expiry ?? row.puc ?? "").trim(),
+    fitness: String(row.fitness_expiry ?? row.fitness ?? "").trim()
+  };
+}
+
+async function apiRequest(path, options = {}){
+  const url = path.startsWith("http") ? path : `${API_BASE}${path}`;
+  const res = await fetch(url, {
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+    ...options
+  });
+  let payload = null;
+  try {
+    payload = await res.json();
+  } catch (_) {
+    payload = null;
+  }
+  if (!res.ok) {
+    throw new Error(payload?.error || `Request failed (${res.status})`);
+  }
+  return payload;
+}
+
+async function loadStateFromAPI(){
+  try {
+    const data = await apiRequest("/api/state", { method: "GET" });
+    vehicles = Array.isArray(data.vehicles) ? data.vehicles.map(mapVehicle) : [];
+    challans = Array.isArray(data.challans) ? data.challans.map(mapChallan) : [];
+    insurances = Array.isArray(data.insurances) ? data.insurances.map(mapInsurance) : [];
+    activity = Array.isArray(data.activity)
+      ? data.activity.map(a => ({
+          title: String(a.title || ""),
+          detail: String(a.detail || a.created_at || "")
+        }))
+      : [];
+    renderTables();
+  } catch (err) {
+    toast("Failed to load database state", err.message || "Check Worker & D1");
+    renderTables();
+  }
+}
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function jsStr(s){return JSON.stringify(String(s??"")).replace(/"/g,"&quot;");}
+function badge(s){
+  const labels={pending:"Pending",paid:"Paid",clear:"Clear",active:"Active",expiring:"Expiring Soon",expired:"Expired"};
+  return `<span class="pill ${s}">${labels[s]||s}</span>`;
+}
+function expiryCell(dateStr){
+  if(!dateStr)return `<span class="muted">—</span>`;
+  const clean=String(dateStr).trim();
+  const parsed=Date.parse(clean);
+  if(Number.isNaN(parsed))return `<strong>${esc(clean)}</strong>`;
+  const today=new Date();today.setHours(0,0,0,0);
+  const exp=new Date(parsed);exp.setHours(0,0,0,0);
+  const diffDays=Math.round((exp-today)/86400000);
+  if(diffDays<0)return `<strong>${esc(clean)}</strong><span class="expflag over">Expired</span>`;
+  if(diffDays<=30)return `<strong>${esc(clean)}</strong><span class="expflag soon">Soon</span>`;
+  return `<strong>${esc(clean)}</strong>`;
+}
+function driverFor(reg){return vehicles.find(v=>v.reg.toLowerCase()===reg.toLowerCase())?.driver||"Unassigned"}
+function latestFor(reg){return challans.filter(c=>c.reg.toLowerCase()===reg.toLowerCase()).sort((a,b)=>b.date.localeCompare(a.date))[0]}
+function vehicleStatus(reg){let cs=challans.filter(c=>c.reg.toLowerCase()===reg.toLowerCase());return cs.some(c=>c.status==="pending")?"pending":"clear"}
+function filteredVehicles(search=""){return vehicles.filter(v=>(v.reg+" "+v.driver+" "+v.type).toLowerCase().includes(search.toLowerCase()))}
+
+function renderTables(){
+ const q=(document.getElementById("globalSearch")?.value||"").toLowerCase(), sf=document.getElementById("statusFilter")?.value||"all";
+ const rows=vehicles.filter(v=>(v.reg+" "+v.driver+" "+v.type).toLowerCase().includes(q)).filter(v=>sf==="all"||(sf==="clear"?vehicleStatus(v.reg)==="clear":vehicleStatus(v.reg)==="pending"));
+ document.getElementById("mainRows").innerHTML=rows.slice(0,10).map(v=>{let c=latestFor(v.reg);return `<tr><td><strong>${esc(v.reg)}</strong><span class="sub">${esc(v.type)}</span></td><td>${esc(v.driver||"Unassigned")}</td><td>${c?`${esc(c.offence)}<span class="sub">${esc(c.id)} · ${esc(c.date)}</span>`:"No challan recorded"}</td><td>${c?"₹"+Number(c.amount).toLocaleString("en-IN"):"—"}</td><td>${badge(vehicleStatus(v.reg))}</td></tr>`}).join("")||`<tr><td colspan="5" class="empty">No matching vehicles.</td></tr>`;
+
+ const vq=document.getElementById("vehicleSearch")?.value||"";
+ document.getElementById("vehicleRows").innerHTML=filteredVehicles(vq).map(v=>{
+   const arg=jsStr(v.reg);
+   return `<tr><td><strong>${esc(v.reg)}</strong></td><td>${esc(v.type)}</td><td>${esc(v.driver||"Unassigned")}<span class="sub">${esc(v.phone||"")}</span></td><td>${esc(v.added||"—")}</td><td><div class="menuwrap"><button type="button" class="dotsbtn" onclick='toggleRowMenu(event, "vmenu-", ${arg})' title="Manage vehicle">⋮</button><div class="menuop" id="vmenu-${encodeURIComponent(v.reg)}"><button type="button" onclick='openEditVehicle(${arg})'>✎ Edit</button><button type="button" class="del" onclick='deleteVehicle(${arg})'>🗑 Delete</button></div></div></td></tr>`;
+ }).join("")||`<tr><td colspan="5" class="empty">No vehicles yet.</td></tr>`;
+
+ const cq=(document.getElementById("challanSearch")?.value||"").toLowerCase(), cs=document.getElementById("challanStatus")?.value||"all";
+ const cc=challans.filter(c=>(c.id+" "+c.reg+" "+c.offence+" "+driverFor(c.reg)).toLowerCase().includes(cq)).filter(c=>cs==="all"||c.status===cs).sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById("challanRows").innerHTML=cc.map(c=>{
+   const arg=jsStr(c.id);
+   return `<tr><td><strong>${esc(c.id)}</strong></td><td>${esc(c.reg)}<span class="sub">${esc(driverFor(c.reg))}</span></td><td>${esc(c.offence)}</td><td>${esc(c.date)}</td><td>₹${Number(c.amount).toLocaleString("en-IN")}</td><td>${badge(c.status)}</td><td><div class="menuwrap"><button type="button" class="dotsbtn" onclick='toggleRowMenu(event, "cmenu-", ${arg})' title="Manage challan">⋮</button><div class="menuop" id="cmenu-${encodeURIComponent(c.id)}"><button type="button" onclick='openEditChallan(${arg})'>✎ Edit</button><button type="button" class="del" onclick='deleteChallan(${arg})'>🗑 Delete</button></div></div></td></tr>`;
+ }).join("")||`<tr><td colspan="7" class="empty">No challan records match.</td></tr>`;
+
+ const iq=(document.getElementById("insuranceSearch")?.value||"").toLowerCase();
+ const ii=insurances.filter(i=>[i.reg,i.insurance,i.nationalPermit,i.upPermit,i.puc,i.fitness].map(x=>x||"").join(" ").toLowerCase().includes(iq));
+ document.getElementById("insuranceRows").innerHTML=ii.map(i=>{
+   const arg=jsStr(i.reg);
+   return `<tr><td><strong>${esc(i.reg)}</strong></td><td>${expiryCell(i.insurance)}</td><td>${expiryCell(i.nationalPermit)}</td><td>${expiryCell(i.upPermit)}</td><td>${expiryCell(i.puc)}</td><td>${expiryCell(i.fitness)}</td><td><div class="menuwrap"><button type="button" class="dotsbtn" onclick='toggleRowMenu(event, "imenu-", ${arg})' title="Manage vehicle">⋮</button><div class="menuop" id="imenu-${encodeURIComponent(i.reg)}"><button type="button" onclick='openEditInsurance(${arg})'>✎ Edit</button><button type="button" class="del" onclick='deleteInsurance(${arg})'>🗑 Delete</button></div></div></td></tr>`;
+ }).join("")||`<tr><td colspan="7" class="empty">No vehicle compliance records match.</td></tr>`;
+
+ const names=[...new Set(vehicles.map(v=>v.driver).filter(Boolean))];
+ document.getElementById("driverRows").innerHTML=names.map(n=>{
+   let vs=vehicles.filter(v=>v.driver===n), cs=challans.filter(c=>vs.some(v=>v.reg===c.reg)&&c.status==="pending");
+   const arg=jsStr(n);
+   return `<tr><td><strong>${esc(n)}</strong></td><td>${vs.map(v=>esc(v.reg)).join(", ")}</td><td>${challans.filter(c=>vs.some(v=>v.reg===c.reg)).length}</td><td>₹${cs.reduce((a,c)=>a+Number(c.amount),0).toLocaleString("en-IN")}</td><td><div class="menuwrap"><button type="button" class="dotsbtn" onclick='toggleRowMenu(event, "dmenu-", ${arg})' title="Manage driver">⋮</button><div class="menuop" id="dmenu-${encodeURIComponent(n)}"><button type="button" onclick='openEditDriver(${arg})'>✎ Edit</button><button type="button" class="del" onclick='deleteDriver(${arg})'>🗑 Delete</button></div></div></td></tr>`;
+ }).join("")||`<tr><td colspan="5" class="empty">No drivers assigned.</td></tr>`;
+
+ const pending=challans.filter(c=>c.status==="pending"), clear=vehicles.filter(v=>vehicleStatus(v.reg)==="clear").length;
+ document.getElementById("totalVehicles").textContent=vehicles.length;document.getElementById("pendingCount").textContent=pending.length;document.getElementById("clearCount").textContent=clear;document.getElementById("pendingAmount").textContent="₹"+pending.reduce((a,c)=>a+Number(c.amount),0).toLocaleString("en-IN");
+ document.getElementById("activityList").innerHTML=activity.slice(0,5).map(a=>`<div class="event"><span class="dot"></span><div><b>${esc(a.title)}</b><small>${esc(a.detail)}</small></div></div>`).join("")||`<div class="event"><span class="dot"></span><div><b>No recent activity</b><small>Changes will appear here</small></div></div>`;
+ document.getElementById("notificationRows").innerHTML=activity.map(a=>`<div class="event"><span class="dot"></span><div><b>${esc(a.title)}</b><small>${esc(a.detail)}</small></div></div>`).join("")||`<div class="event"><span class="dot"></span><div><b>No notifications yet</b><small>Activity logs from D1 will appear here</small></div></div>`;
+}
+
+function closeAllMenus(){document.querySelectorAll(".menuop.open").forEach(m=>m.classList.remove("open"));}
+function toggleRowMenu(e,prefix,key){
+  e.stopPropagation();
+  const targetId=prefix+encodeURIComponent(key);
+  const menu=document.getElementById(targetId);
+  const wasOpen=menu?.classList.contains("open");
+  closeAllMenus();
+  if(menu&&!wasOpen)menu.classList.add("open");
+}
+document.addEventListener("click",closeAllMenus);
+
+function openMobileNav(){
+  document.getElementById("sidebar")?.classList.add("open");
+  document.getElementById("navBackdrop")?.classList.add("show");
+  document.body.style.overflow="hidden";
+}
+function closeMobileNav(){
+  document.getElementById("sidebar")?.classList.remove("open");
+  document.getElementById("navBackdrop")?.classList.remove("show");
+  document.body.style.overflow="";
+}
+function toggleMobileNav(){
+  const isOpen=document.getElementById("sidebar")?.classList.contains("open");
+  isOpen?closeMobileNav():openMobileNav();
+}
+window.addEventListener("resize",()=>{if(window.innerWidth>720)closeMobileNav();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMobileNav();});
+
+function openEditVehicle(reg){
+  closeAllMenus();
+  const v=vehicles.find(x=>x.reg===reg);
+  if(!v)return;
+  editingVehicleReg=v.reg;
+  document.getElementById("evReg").value=v.reg||"";
+  const typeSel=document.getElementById("evType");
+  if(![...typeSel.options].some(o=>o.value===v.type)&&v.type){
+    const opt=document.createElement("option");opt.value=v.type;opt.textContent=v.type;typeSel.appendChild(opt);
+  }
+  typeSel.value=v.type||"Truck";
+  document.getElementById("evDriver").value=v.driver||"";
+  document.getElementById("evPhone").value=v.phone||"";
+  document.getElementById("evAdded").value=v.added||"";
+  openModal("editVehicleModal");
+}
+
+async function saveEditedVehicle(){
+  const idx=vehicles.findIndex(x=>x.reg===editingVehicleReg);
+  if(idx<0)return;
+  const oldReg=vehicles[idx].reg;
+  const newReg=document.getElementById("evReg").value.trim().toUpperCase();
+  if(!newReg){toast("Enter a vehicle registration number");return;}
+  if(newReg!==oldReg&&vehicles.some(x=>x.reg.toUpperCase()===newReg)){
+    toast("Registration number already exists");return;
+  }
+  const payload={
+    reg:newReg,
+    vehicle_type:document.getElementById("evType").value,
+    driver_name:document.getElementById("evDriver").value.trim(),
+    driver_phone:document.getElementById("evPhone").value.trim(),
+    added_date:document.getElementById("evAdded").value.trim()||vehicles[idx].added||new Date().toISOString().slice(0,10)
+  };
+  try {
+    await apiRequest(`/api/vehicles/${encodeURIComponent(oldReg)}`, {
+      method: "PUT",
+      body: JSON.stringify(payload)
+    });
+    editingVehicleReg=null;
+    closeModals();
+    await loadStateFromAPI();
+    toast("Vehicle updated",newReg);
+  } catch (err) {
+    toast("Could not update vehicle", err.message);
+  }
+}
+
+async function deleteVehicle(reg){
+  closeAllMenus();
+  try {
+    await apiRequest(`/api/vehicles/${encodeURIComponent(reg)}`, { method: "DELETE" });
+    await loadStateFromAPI();
+    toast("Vehicle deleted",reg);
+  } catch (err) {
+    toast("Could not delete vehicle", err.message);
+  }
+}
+
+function openEditDriver(driverName){
+  closeAllMenus();
+  editingDriverName=driverName;
+  document.getElementById("edName").value=driverName||"";
+  const assigned=vehicles.filter(v=>v.driver===driverName).map(v=>v.reg).join(", ");
+  document.getElementById("edVehicles").value=assigned;
+  openModal("editDriverModal");
+}
+
+async function saveEditedDriver(){
+  if(!editingDriverName)return;
+  const newName=document.getElementById("edName").value.trim();
+  if(!newName){toast("Enter a driver name");return;}
+  const regList=document.getElementById("edVehicles").value
+    .split(",")
+    .map(s=>s.trim().toUpperCase())
+    .filter(Boolean);
+  const oldName=editingDriverName;
+  const today=new Date().toISOString().slice(0,10);
+
+  try {
+    for (const v of vehicles) {
+      if (v.driver === oldName && !regList.includes(v.reg.toUpperCase())) {
+        await apiRequest(`/api/vehicles/${encodeURIComponent(v.reg)}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            reg: v.reg,
+            vehicle_type: v.type || "Truck",
+            driver_name: "",
+            driver_phone: v.phone || "",
+            added_date: v.added || today
+          })
+        });
+      }
+    }
+    for (const reg of regList) {
+      const existing = vehicles.find(v => v.reg.toUpperCase() === reg);
+      if (existing) {
+        await apiRequest(`/api/vehicles/${encodeURIComponent(existing.reg)}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            reg: existing.reg,
+            vehicle_type: existing.type || "Truck",
+            driver_name: newName,
+            driver_phone: existing.phone || "",
+            added_date: existing.added || today
+          })
+        });
+      } else {
+        await apiRequest("/api/vehicles", {
+          method: "POST",
+          body: JSON.stringify({
+            reg,
+            vehicle_type: "Truck",
+            driver_name: newName,
+            driver_phone: "",
+            added_date: today
+          })
+        });
+      }
+    }
+    editingDriverName=null;
+    closeModals();
+    await loadStateFromAPI();
+    toast("Driver updated",newName);
+  } catch (err) {
+    toast("Could not update driver", err.message);
+  }
+}
+
+async function deleteDriver(driverName){
+  closeAllMenus();
+  if(!driverName)return;
+  const today=new Date().toISOString().slice(0,10);
+  try {
+    for (const v of vehicles.filter(x => x.driver === driverName)) {
+      await apiRequest(`/api/vehicles/${encodeURIComponent(v.reg)}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          reg: v.reg,
+          vehicle_type: v.type || "Truck",
+          driver_name: "",
+          driver_phone: v.phone || "",
+          added_date: v.added || today
+        })
+      });
+    }
+    await loadStateFromAPI();
+    toast("Driver unassigned",driverName);
+  } catch (err) {
+    toast("Could not unassign driver", err.message);
+  }
+}
+
+function openEditChallan(id){
+  closeAllMenus();
+  const c=challans.find(x=>x.id===id);
+  if(!c)return;
+  editingChallanId=c.id;
+  document.getElementById("ecId").value=c.id||"";
+  document.getElementById("ecReg").value=c.reg||"";
+  document.getElementById("ecOffence").value=c.offence||"";
+  document.getElementById("ecAmount").value=c.amount??"";
+  document.getElementById("ecDate").value=c.date||"";
+  document.getElementById("ecStatus").value=c.status==="paid"?"paid":"pending";
+  openModal("editChallanModal");
+}
+
+async function saveEditedChallan(){
+  const idx=challans.findIndex(x=>x.id===editingChallanId);
+  if(idx<0)return;
+  const oldId=challans[idx].id;
+  const newId=document.getElementById("ecId").value.trim();
+  const reg=document.getElementById("ecReg").value.trim().toUpperCase();
+  const amount=Number(document.getElementById("ecAmount").value);
+  if(!newId||!reg){toast("Enter challan ID and vehicle number");return;}
+  if(newId!==oldId&&challans.some(x=>x.id===newId)){
+    toast("Challan ID already exists");return;
+  }
+  const status=document.getElementById("ecStatus").value==="paid"?"paid":"pending";
+  const payload={
+    id:newId,
+    reg,
+    offence:document.getElementById("ecOffence").value.trim()||"Not specified",
+    challan_date:document.getElementById("ecDate").value||challans[idx].date||new Date().toISOString().slice(0,10),
+    amount:Number.isFinite(amount)&&amount>=0?amount:0,
+    status
+  };
+  try {
+    await apiRequest(`/api/challans/${encodeURIComponent(oldId)}`, {
+      method: "PUT",
+      body: JSON.stringify(payload)
+    });
+    editingChallanId=null;
+    closeModals();
+    await loadStateFromAPI();
+    toast("Challan updated",`${newId} (${status})`);
+  } catch (err) {
+    toast("Could not update challan", err.message);
+  }
+}
+
+async function deleteChallan(id){
+  closeAllMenus();
+  try {
+    await apiRequest(`/api/challans/${encodeURIComponent(id)}`, { method: "DELETE" });
+    await loadStateFromAPI();
+    toast("Challan deleted",id);
+  } catch (err) {
+    toast("Could not delete challan", err.message);
+  }
+}
+
+function openEditInsurance(reg){
+  closeAllMenus();
+  const item=insurances.find(x=>x.reg===reg);
+  if(!item)return;
+  editingInsuranceReg=item.reg;
+  document.getElementById("eiReg").value=item.reg||"";
+  document.getElementById("eiInsurance").value=item.insurance||"";
+  document.getElementById("eiNationalPermit").value=item.nationalPermit||"";
+  document.getElementById("eiUpPermit").value=item.upPermit||"";
+  document.getElementById("eiPuc").value=item.puc||"";
+  document.getElementById("eiFitness").value=item.fitness||"";
+  openModal("editInsuranceModal");
+}
+
+async function saveEditedInsurance(){
+  const idx=insurances.findIndex(x=>x.reg===editingInsuranceReg);
+  if(idx<0)return;
+  const oldReg=insurances[idx].reg;
+  const reg=document.getElementById("eiReg").value.trim().toUpperCase();
+  if(!reg){toast("Enter a vehicle number");return;}
+  if(reg!==oldReg&&insurances.some(x=>x.reg.toUpperCase()===reg)){
+    toast("Vehicle already exists in insurance list");return;
+  }
+  const payload={
+    reg,
+    insurance_expiry:document.getElementById("eiInsurance").value.trim(),
+    national_permit_expiry:document.getElementById("eiNationalPermit").value.trim(),
+    up_permit_expiry:document.getElementById("eiUpPermit").value.trim(),
+    puc_expiry:document.getElementById("eiPuc").value.trim(),
+    fitness_expiry:document.getElementById("eiFitness").value.trim()
+  };
+  try {
+    await apiRequest(`/api/insurance/${encodeURIComponent(oldReg)}`, {
+      method: "PUT",
+      body: JSON.stringify(payload)
+    });
+    editingInsuranceReg=null;
+    closeModals();
+    await loadStateFromAPI();
+    toast("Insurance & permit dates updated",reg);
+  } catch (err) {
+    toast("Could not update compliance record", err.message);
+  }
+}
+
+async function deleteInsurance(reg){
+  closeAllMenus();
+  try {
+    await apiRequest(`/api/insurance/${encodeURIComponent(reg)}`, { method: "DELETE" });
+    await loadStateFromAPI();
+    toast("Insurance record deleted",reg);
+  } catch (err) {
+    toast("Could not delete compliance record", err.message);
+  }
+}
+
+function showView(name){
+  closeAllMenus();
+  closeMobileNav();
+  currentView=name;
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));
+  document.getElementById("view-"+name).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.view===name));
+  const titles={
+    overview:["Fleet overview","Monitor vehicles, challans and fleet activity"],
+    vehicles:["Vehicle register","Manage your commercial fleet"],
+    challans:["e-Challan records","Review challans and payment status"],
+    insurance:["Vehicle insurance","Track Insurance, N/Permit, UP/Permit, PUC, and Fitness expiry dates"],
+    drivers:["Driver register","See driver-to-vehicle assignments"],
+    notifications:["Notification centre","Review alerts and notification setup"],
+    reports:["Reports & export","Download fleet records"],
+    settings:["Settings & integrations","Prepare production connections"]
+  };
+  document.getElementById("pageTitle").innerHTML=titles[name][0]+"<small>"+titles[name][1]+"</small>";
+  const topActions=document.getElementById("overviewTopActions");
+  if(topActions)topActions.style.display=name==="overview"?"none":"flex";
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModals(){document.querySelectorAll(".modalback").forEach(m=>m.classList.remove("show"))}
+document.querySelectorAll(".modalback").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals()}));
+function toast(title,sub=""){let t=document.getElementById("toast");t.innerHTML=`<b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:""}`;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),4000)}
+
+async function addVehicle(){
+  const reg=document.getElementById("vReg").value.trim().toUpperCase();
+  const driver=document.getElementById("vDriver").value.trim();
+  if(!reg){toast("Enter a vehicle registration number");return}
+  if(vehicles.some(v=>v.reg===reg)){toast("Vehicle already exists");return}
+  try {
+    await apiRequest("/api/vehicles", {
+      method: "POST",
+      body: JSON.stringify({
+        reg,
+        vehicle_type:document.getElementById("vType").value,
+        driver_name:driver,
+        driver_phone:document.getElementById("vPhone").value.trim(),
+        added_date:new Date().toISOString().slice(0,10)
+      })
+    });
+    closeModals();
+    ["vReg","vDriver","vPhone"].forEach(id=>document.getElementById(id).value="");
+    await loadStateFromAPI();
+    toast("Vehicle added",reg);
+  } catch (err) {
+    toast("Could not add vehicle", err.message);
+  }
+}
+
+function parseCSVRows(text){
+  const rows=[];let row=[],val="",inQuotes=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i],next=text[i+1];
+    if(ch==='"'){
+      if(inQuotes&&next==='"'){val+='"';i++;}
+      else inQuotes=!inQuotes;
+    }else if(ch===','&&!inQuotes){
+      row.push(val.trim());val="";
+    }else if((ch==='\n'||(ch==='\r'&&next==='\n'))&&!inQuotes){
+      if(ch==='\r')i++;
+      row.push(val.trim());
+      if(row.some(cell=>cell!==""))rows.push(row);
+      row=[];val="";
+    }else if(ch!=='\r'){
+      val+=ch;
+    }
+  }
+  if(val!==""||row.length){
+    row.push(val.trim());
+    if(row.some(cell=>cell!==""))rows.push(row);
+  }
+  return rows;
+}
+
+/* 1. DEDICATED VEHICLES CSV: Registration Number, Vehicle Type, Assigned Driver, Driver Phone, Added Date */
+function importVehiclesCSV(event){
+  const file=event.target.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    try {
+      const rows=parseCSVRows(String(e.target?.result||""));
+      if(!rows.length){toast("CSV file is empty");event.target.value="";return;}
+      const headerRow=rows[0].map(c=>c.toLowerCase());
+      if(headerRow.some(h=>h.includes("challan")||h.includes("offence")||h.includes("puc")||h.includes("fitness")||h.includes("permit"))){
+        toast("Wrong CSV format for Vehicles","Expected: Registration Number, Vehicle Type, Assigned Driver, Driver Phone, Added Date");
+        event.target.value="";return;
+      }
+      const hasHeader=headerRow.some(h=>h.includes("reg")||h.includes("vehicle")||h.includes("driver")||h.includes("type"));
+      let idx={reg:0,type:1,driver:2,phone:3,added:4};
+      if(hasHeader){
+        const findCol=(keys,fallback)=>{const i=headerRow.findIndex(h=>keys.some(k=>h.includes(k)));return i>=0?i:fallback;};
+        idx.reg=findCol(["registration","reg","vehicle"],0);
+        idx.type=findCol(["type","category"],1);
+        idx.driver=findCol(["driver","operator"],2);
+        idx.phone=findCol(["phone","mobile","contact"],3);
+        idx.added=findCol(["added","date"],4);
+      }
+      const dataRows=hasHeader?rows.slice(1):rows;
+      const today=new Date().toISOString().slice(0,10);
+      let addedCount=0,updatedCount=0;
+      for (const cols of dataRows) {
+        const reg=(cols[idx.reg]||"").toUpperCase().trim();
+        if(!reg)continue;
+        const existing=vehicles.find(v=>v.reg.toUpperCase()===reg);
+        const type=(cols[idx.type]||existing?.type||"Truck").trim()||"Truck";
+        const driver=cols[idx.driver]!==undefined?String(cols[idx.driver]).trim():(existing?.driver||"");
+        const phone=cols[idx.phone]!==undefined?String(cols[idx.phone]).trim():(existing?.phone||"");
+        const added=(cols[idx.added]||existing?.added||today).trim()||today;
+        if(existing){
+          await apiRequest(`/api/vehicles/${encodeURIComponent(existing.reg)}`, {
+            method: "PUT",
+            body: JSON.stringify({ reg, vehicle_type:type, driver_name:driver, driver_phone:phone, added_date:added })
+          });
+          updatedCount++;
+        }else{
+          await apiRequest("/api/vehicles", {
+            method: "POST",
+            body: JSON.stringify({ reg, vehicle_type:type, driver_name:driver, driver_phone:phone, added_date:added })
+          });
+          addedCount++;
+        }
+      }
+      if(addedCount||updatedCount){
+        await loadStateFromAPI();
+        toast("Vehicles CSV uploaded",`${addedCount} added, ${updatedCount} updated`);
+      }else{
+        toast("No valid vehicle rows found","Use format: Registration Number, Vehicle Type, Assigned Driver, Driver Phone, Added Date");
+      }
+    } catch (err) {
+      toast("CSV import failed", err.message);
+    }
+    event.target.value="";
+  };
+  reader.readAsText(file);
+}
+
+/* 2. DEDICATED e-CHALLANS CSV: Challan ID, Vehicle Number, Offence, Date, Amount, Status */
+function importChallansCSV(event){
+  const file=event.target.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    try {
+      const rows=parseCSVRows(String(e.target?.result||""));
+      if(!rows.length){toast("CSV file is empty");event.target.value="";return;}
+      const headerRow=rows[0].map(c=>c.toLowerCase());
+      if(headerRow.some(h=>h.includes("puc")||h.includes("fitness")||h.includes("permit")||h.includes("driver phone"))){
+        toast("Wrong CSV format for e-Challans","Expected: Challan ID, Vehicle Number, Offence, Date, Amount, Status");
+        event.target.value="";return;
+      }
+      const hasHeader=headerRow.some(h=>h.includes("challan")||h.includes("id")||h.includes("vehicle")||h.includes("offence")||h.includes("amount"));
+      let idx={id:0,reg:1,offence:2,date:3,amount:4,status:5};
+      if(hasHeader){
+        const findCol=(keys,fallback)=>{const i=headerRow.findIndex(h=>keys.some(k=>h.includes(k)));return i>=0?i:fallback;};
+        idx.id=findCol(["challan","id"],0);
+        idx.reg=findCol(["vehicle","reg"],1);
+        idx.offence=findCol(["offence","violation","reason","desc"],2);
+        idx.date=findCol(["date"],3);
+        idx.amount=findCol(["amount","fine","fee"],4);
+        idx.status=findCol(["status","state"],5);
+      }
+      const dataRows=hasHeader?rows.slice(1):rows;
+      const today=new Date().toISOString().slice(0,10);
+      let addedCount=0,updatedCount=0;
+      for (let i=0;i<dataRows.length;i++) {
+        const cols=dataRows[i];
+        const id=(cols[idx.id]||"").trim()||`CH-${Date.now()}-${i+1}`;
+        const reg=(cols[idx.reg]||"").toUpperCase().trim();
+        if(!reg)continue;
+        const offence=(cols[idx.offence]||"Not specified").trim()||"Not specified";
+        const challan_date=(cols[idx.date]||today).trim()||today;
+        const rawAmt=Number(String(cols[idx.amount]??0).replace(/[^0-9.]/g,""));
+        const amount=Number.isFinite(rawAmt)?rawAmt:0;
+        const rawStatus=(cols[idx.status]||"pending").trim().toLowerCase();
+        const status=rawStatus==="paid"||rawStatus==="clear"?"paid":"pending";
+        const existing=challans.find(c=>c.id.toLowerCase()===id.toLowerCase());
+        if(existing){
+          await apiRequest(`/api/challans/${encodeURIComponent(existing.id)}`, {
+            method: "PUT",
+            body: JSON.stringify({ id, reg, offence, challan_date, amount, status })
+          });
+          updatedCount++;
+        }else{
+          await apiRequest("/api/challans", {
+            method: "POST",
+            body: JSON.stringify({ id, reg, offence, challan_date, amount, status })
+          });
+          addedCount++;
+        }
+      }
+      if(addedCount||updatedCount){
+        await loadStateFromAPI();
+        toast("e-Challans CSV uploaded",`${addedCount} added, ${updatedCount} updated`);
+      }else{
+        toast("No valid challan rows found","Use format: Challan ID, Vehicle Number, Offence, Date, Amount, Status");
+      }
+    } catch (err) {
+      toast("CSV import failed", err.message);
+    }
+    event.target.value="";
+  };
+  reader.readAsText(file);
+}
+
+/* 3. DEDICATED INSURANCE CSV: Vehicle No, Insurance, N/PERMIT, UP/PERMIT, PUC, FITNESS */
+function importInsuranceCSV(event){
+  const file=event.target.files?.[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=async e=>{
+    try {
+      const rows=parseCSVRows(String(e.target?.result||""));
+      if(!rows.length){toast("CSV file is empty");event.target.value="";return;}
+      const headerRow=rows[0].map(c=>c.toLowerCase());
+      if(headerRow.some(h=>h.includes("challan")||h.includes("offence")||h.includes("driver"))){
+        toast("Wrong CSV format for Insurance","Expected: Vehicle No, Insurance, N/PERMIT, UP/PERMIT, PUC, FITNESS");
+        event.target.value="";return;
+      }
+      const hasHeader=headerRow.some(h=>h.includes("vehicle")||h.includes("reg")||h.includes("insurance")||h.includes("permit")||h.includes("puc")||h.includes("fitness"));
+      let idx={reg:0,insurance:1,nationalPermit:2,upPermit:3,puc:4,fitness:5};
+      if(hasHeader){
+        const findCol=(keys,fallback)=>{const i=headerRow.findIndex(h=>keys.some(k=>h.includes(k)));return i>=0?i:fallback;};
+        idx.reg=findCol(["vehicle","reg"],0);
+        idx.insurance=findCol(["insurance"],1);
+        idx.nationalPermit=findCol(["n/permit","national"],2);
+        idx.upPermit=findCol(["up/permit","up permit","up"],3);
+        idx.puc=findCol(["puc"],4);
+        idx.fitness=findCol(["fitness"],5);
+      }
+      const dataRows=hasHeader?rows.slice(1):rows;
+      let addedCount=0,updatedCount=0;
+      for (const cols of dataRows) {
+        const reg=(cols[idx.reg]||"").toUpperCase().trim();
+        if(!reg)continue;
+        const existing=insurances.find(x=>x.reg.toUpperCase()===reg);
+        const payload={
+          reg,
+          insurance_expiry:(cols[idx.insurance]||existing?.insurance||"").trim(),
+          national_permit_expiry:(cols[idx.nationalPermit]||existing?.nationalPermit||"").trim(),
+          up_permit_expiry:(cols[idx.upPermit]||existing?.upPermit||"").trim(),
+          puc_expiry:(cols[idx.puc]||existing?.puc||"").trim(),
+          fitness_expiry:(cols[idx.fitness]||existing?.fitness||"").trim()
+        };
+        if(existing){
+          await apiRequest(`/api/insurance/${encodeURIComponent(existing.reg)}`, {
+            method: "PUT",
+            body: JSON.stringify(payload)
+          });
+          updatedCount++;
+        }else{
+          await apiRequest("/api/insurance", {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          addedCount++;
+        }
+      }
+      if(addedCount||updatedCount){
+        await loadStateFromAPI();
+        toast("Insurance CSV uploaded",`${addedCount} added, ${updatedCount} updated`);
+      }else{
+        toast("No valid insurance rows found","Use format: Vehicle No, Insurance, N/PERMIT, UP/PERMIT, PUC, FITNESS");
+      }
+    } catch (err) {
+      toast("CSV import failed", err.message);
+    }
+    event.target.value="";
+  };
+  reader.readAsText(file);
+}
+
+async function addChallan(){
+  const reg=document.getElementById("cReg").value.trim().toUpperCase();
+  const id=document.getElementById("cId").value.trim();
+  const amount=Number(document.getElementById("cAmount").value);
+  if(!reg||!id||!amount){toast("Enter vehicle, challan ID and amount");return}
+  if(!vehicles.some(v=>v.reg===reg)){toast("Vehicle not found","Add the vehicle first.");return}
+  if(challans.some(c=>c.id===id)){toast("Challan ID already exists");return}
+  try {
+    await apiRequest("/api/challans", {
+      method: "POST",
+      body: JSON.stringify({
+        reg,
+        id,
+        offence:document.getElementById("cOffence").value.trim()||"Not specified",
+        amount,
+        challan_date:document.getElementById("cDate").value||new Date().toISOString().slice(0,10),
+        status:document.getElementById("cStatus").value
+      })
+    });
+    closeModals();
+    ["cReg","cId","cOffence","cAmount","cDate"].forEach(fieldId=>document.getElementById(fieldId).value="");
+    await loadStateFromAPI();
+    toast("Challan record saved","Saved to D1 database");
+  } catch (err) {
+    toast("Could not save challan", err.message);
+  }
+}
+
+async function addInsurance(){
+  const reg=document.getElementById("iReg").value.trim().toUpperCase();
+  if(!reg){toast("Enter a vehicle number");return}
+  if(insurances.some(x=>x.reg.toUpperCase()===reg)){toast("Vehicle already exists in insurance list","Use Edit from Manage vehicle to update dates.");return}
+  try {
+    await apiRequest("/api/insurance", {
+      method: "POST",
+      body: JSON.stringify({
+        reg,
+        insurance_expiry:document.getElementById("iInsurance").value.trim(),
+        national_permit_expiry:document.getElementById("iNationalPermit").value.trim(),
+        up_permit_expiry:document.getElementById("iUpPermit").value.trim(),
+        puc_expiry:document.getElementById("iPuc").value.trim(),
+        fitness_expiry:document.getElementById("iFitness").value.trim()
+      })
+    });
+    closeModals();
+    ["iReg","iInsurance","iNationalPermit","iUpPermit","iPuc","iFitness"].forEach(id=>document.getElementById(id).value="");
+    await loadStateFromAPI();
+    toast("Record saved",reg);
+  } catch (err) {
+    toast("Could not save compliance record", err.message);
+  }
+}
+
+function testNotification(){
+  let title="Kapoor Transport test notification",body="This is only a device permission test. No challan was detected.";
+  if(!("Notification"in window)){toast("Browser notifications unavailable","Try a supported browser on HTTPS.");return}
+  if(Notification.permission==="granted"){new Notification(title,{body});toast("Test notification sent to this browser")}
+  else if(Notification.permission!=="denied"){Notification.requestPermission().then(p=>{if(p==="granted"){new Notification(title,{body});toast("Notification permission enabled")}else toast("Notification permission not granted")})}
+  else toast("Notifications are blocked","Enable this site's notifications in browser settings.");
+}
+
+function download(name,content){let blob=new Blob([content],{type:"text/csv;charset=utf-8;"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n")}
+
+/* Top-bar context-aware CSV export */
+function exportCurrentCSV(){
+  if(currentView==="challans")return exportChallansCSV();
+  if(currentView==="insurance")return exportInsuranceCSV();
+  return exportVehiclesCSV();
+}
+
+/* Separate CSV Exports */
+function exportVehiclesCSV(){
+  download("kapoor-vehicles.csv",csv([
+    ["Registration Number","Vehicle Type","Assigned Driver","Driver Phone","Added Date"],
+    ...vehicles.map(v=>[v.reg,v.type,v.driver,v.phone,v.added])
+  ]));
+  toast("Vehicles CSV exported","kapoor-vehicles.csv");
+}
+function exportChallansCSV(){
+  download("kapoor-echallans.csv",csv([
+    ["Challan ID","Vehicle Number","Offence","Date","Amount","Status"],
+    ...challans.map(c=>[c.id,c.reg,c.offence,c.date,c.amount,c.status])
+  ]));
+  toast("e-Challans CSV exported","kapoor-echallans.csv");
+}
+function exportInsuranceCSV(){
+  download("kapoor-insurance.csv",csv([
+    ["Vehicle No","Insurance","N/PERMIT","UP/PERMIT","PUC","FITNESS"],
+    ...insurances.map(i=>[i.reg,i.insurance,i.nationalPermit,i.upPermit,i.puc,i.fitness])
+  ]));
+  toast("Insurance CSV exported","kapoor-insurance.csv");
+}
+
+loadStateFromAPI();
+</script>
+</body>
+</html>

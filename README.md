@@ -29,7 +29,7 @@ A responsive, multi-page web dashboard designed to streamline commercial fleet o
 
 | Dashboard Overview | Compliance & Insurance Tracking |
 | :---: | :---: |
-|  ![login/SignUp](ss.jpg) | ![Dashboard](dashnoard.png) | ![Database](database.png) | ![Server](server.png) | ![Network](network.png)
+|  ![login/SignUp](ss.jpg) | ![Dashboard](dashboard.png) | ![Database](database.png) | ![Server](server.png) | ![Network](network.png)
 
 ## 🚀 Getting Started
 

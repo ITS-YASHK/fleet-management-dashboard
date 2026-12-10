@@ -25,16 +25,9 @@ A responsive, multi-page web dashboard designed to streamline commercial fleet o
 
 ## 📸 Screenshots
 
-*(Tip: Create a `screenshots/` folder in your repo, add 2–3 images using dummy data, and link them below)*
-
 | Dashboard Overview | Compliance & Insurance Tracking |
 | :---: | :---: |
-|  ![login/SignUp](ss.jpg) | ![Dashboard](dashboard.png) | ![Database](database.png) | ![Server](server.png) | ![Network](network.png)
+|  ![login/SignUp](ss.jpg) | ![Dashboard](dashboard.png) 
+| ![Database](database.png) | ![Server](server.png) 
+| ![Network](network.png)
 
-## 🚀 Getting Started
-
-To run this project locally:
-
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/](https://github.com/)[your-username]/[your-repo-name].git
